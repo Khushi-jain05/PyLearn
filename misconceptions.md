@@ -197,6 +197,175 @@
 
 ---
 
+## ADDED LATER (suggested with AI help, reviewed by me): 10 more common loop mistakes
+
+Added before writing the held-out test cases, so the tests were not used to choose them.
+
+### E5. range() stops one number early
+- **Student thinks:** range(5) gives 0, 1, 2, 3.
+- **Example code:**
+  for i in range(5):
+      print(i)
+- **Correct output:**
+  0
+  1
+  2
+  3
+  4
+- **Student would write:**
+  0
+  1
+  2
+  3
+- **Actual misunderstanding:** Student thinks range() stops two before the end value instead of one.
+
+### E6. Loop body runs only once
+- **Student thinks:** The loop runs its body one time only.
+- **Example code:**
+  for i in range(1, 4):
+      print(i * 2)
+- **Correct output:**
+  2
+  4
+  6
+- **Student would write:**
+  2
+- **Actual misunderstanding:** Student does not understand that the body repeats for every value.
+
+### E7. String loop gives the whole word
+- **Student thinks:** Looping over a string gives the whole string at once.
+- **Example code:**
+  for ch in "cat":
+      print(ch)
+- **Correct output:**
+  c
+  a
+  t
+- **Student would write:**
+  cat
+- **Actual misunderstanding:** Student does not know that a for loop over a string goes one character at a time.
+
+### M5. Line after the loop thought to repeat
+- **Student thinks:** A print written under the loop runs on every turn, even if it is not indented.
+- **Example code:**
+  total = 0
+  for n in range(1, 4):
+      total += n
+  print(total)
+- **Correct output:**
+  6
+- **Student would write:**
+  1
+  3
+  6
+- **Actual misunderstanding:** Student ignores indentation when deciding what is inside the loop.
+
+### M6. Print inside a loop shows only the final value
+- **Student thinks:** A print inside the loop only shows the last result.
+- **Example code:**
+  for i in range(3):
+      print(i * 5)
+- **Correct output:**
+  0
+  5
+  10
+- **Student would write:**
+  10
+- **Actual misunderstanding:** Student thinks printing happens once, at the end of the loop.
+
+### M7. Variable resets every turn
+- **Student thinks:** The variable goes back to its starting value on every turn.
+- **Example code:**
+  total = 0
+  for n in [2, 4, 6]:
+      total += n
+  print(total)
+- **Correct output:**
+  12
+- **Student would write:**
+  6
+- **Actual misunderstanding:** Student thinks the accumulator does not keep its value between turns.
+
+### M8. Nested loops move side by side
+- **Student thinks:** Inner and outer loops move forward together.
+- **Example code:**
+  for a in range(3):
+      for b in range(3):
+          print(a, b)
+- **Correct output:**
+  0 0
+  0 1
+  0 2
+  1 0
+  1 1
+  1 2
+  2 0
+  2 1
+  2 2
+- **Student would write:**
+  0 0
+  1 1
+  2 2
+- **Actual misunderstanding:** Student thinks the loops run in parallel instead of the inner loop finishing for each outer value.
+
+### H5. While loop stops in the middle of a turn
+- **Student thinks:** The loop stops the moment its condition becomes false.
+- **Example code:**
+  x = 0
+  while x < 3:
+      x += 1
+      print(x)
+- **Correct output:**
+  1
+  2
+  3
+- **Student would write:**
+  1
+  2
+- **Actual misunderstanding:** Student does not know the condition is only checked at the top of each turn.
+
+### H6. < treated as <=
+- **Student thinks:** `<` is still true when both sides are equal.
+- **Example code:**
+  n = 0
+  while n < 4:
+      print(n)
+      n += 2
+- **Correct output:**
+  0
+  2
+- **Student would write:**
+  0
+  2
+  4
+- **Actual misunderstanding:** Student confuses strict and non-strict comparison at the loop boundary.
+
+### H7. break stops every loop
+- **Student thinks:** break inside an inner loop also stops the outer loop.
+- **Example code:**
+  for i in range(3):
+      for j in range(3):
+          if j == 1:
+              break
+          print(i, j)
+      print("next")
+- **Correct output:**
+  0 0
+  next
+  1 0
+  next
+  2 0
+  next
+- **Student would write:**
+  0 0
+- **Actual misunderstanding:** Student thinks break leaves all loops instead of only the innermost one.
+
+## NOTE: when two misconceptions give the same answer
+
+With 22 misconceptions, some answers fit more than one. Example: for the M1 example above, the answer 3 also comes from E5 and M7. In that case the agent says "I'm not sure", names the candidates, and asks the student to predict a slightly changed version of the code where each candidate gives a different answer.
+
+---
+
 ## SPECIAL LABEL: unsure
 
 Use the unsure label when:
