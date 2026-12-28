@@ -9,6 +9,7 @@ build the agent), runs the agent on every case, and reports:
 
 Run:  python evaluate.py           -> score + failures
       python evaluate.py --check   -> only check my cases (real output, no agent answers)
+      python evaluate.py tests/ai_drafted_cases.txt   -> run another case file
 Writes the same report to tests/results.md
 """
 
@@ -65,8 +66,8 @@ def leaked_from_build_material(cases):
     return [c["id"] for c in cases if key(c["code"]) in build]
 
 
-def load_cases():
-    cases = parse_cases(CASES_FILE.read_text())
+def load_cases(path=None):
+    cases = parse_cases(Path(path or CASES_FILE).read_text())
     problems = []
     seen = set()
     for c in cases:
@@ -117,7 +118,11 @@ def check_only(cases, problems):
 
 def main():
     import sys
-    cases, problems = load_cases()
+    files = [a for a in sys.argv[1:] if not a.startswith("--")]
+    cases_file = Path(files[0]) if files else CASES_FILE
+    report_file = (REPORT_FILE if cases_file == CASES_FILE
+                   else REPORT_FILE.with_name(f"results_{cases_file.stem}.md"))
+    cases, problems = load_cases(cases_file)
     if "--check" in sys.argv:
         check_only(cases, problems)
         return
@@ -197,9 +202,9 @@ def main():
         lines.append("")
 
     report = "\n".join(lines)
-    REPORT_FILE.write_text(report)
+    report_file.write_text(report)
     print(report)
-    print(f"\nSaved to {REPORT_FILE}")
+    print(f"\nSaved to {report_file}")
 
 
 if __name__ == "__main__":
