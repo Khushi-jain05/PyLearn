@@ -1,0 +1,29 @@
+# HELD-OUT TEST CASES: written and labelled by me, never used to build the agent.
+#
+# HOW TO WRITE A CASE (lines starting with # up here are ignored)
+#
+#   ### T01 | easy | E1
+#   code:
+#   for i in range(3):
+#       print(i)
+#   answer:
+#   0
+#   1
+#   2
+#   3
+#   note: why I think a student would write this
+#
+# Header = ### <id> | <easy/medium/hard> | <true label>
+# True label = E1 E2 E3 E4 M1 M2 M3 M4 H1 H2 H3 H4, or unsure
+# "answer:" = what the STUDENT wrote (wrong), not the real output.
+# "note:" is optional and goes on one line.
+#
+# RULES I FOLLOW
+#  1. Decide the label BEFORE running the agent. Never change a label
+#     because of what the agent said.
+#  2. Don't copy the examples in misconceptions.md or the app's sample programs
+#     (evaluate.py warns if I do).
+#  3. Check the real output in normal Python, so the student's answer
+#     really is wrong.
+#
+# Cases start below this line.
