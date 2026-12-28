@@ -54,10 +54,14 @@ header[data-testid="stHeader"], footer, #MainMenu { display: none !important; }
   padding:.45rem .95rem; border-radius:999px; font-weight:600; font-size:.88rem; line-height:1.2;
   white-space:nowrap; box-shadow:0 2px 6px rgba(91,76,240,.25); }
 .st-key-topbar [data-testid="stElementContainer"] { margin:0 !important; }
+/* every navbar column: same height, content centred vertically */
+.st-key-topbar [data-testid="stHorizontalBlock"] { align-items:center !important; }
+.st-key-topbar [data-testid="stColumn"] { display:flex !important; align-items:center !important; }
+.st-key-topbar [data-testid="stColumn"] > [data-testid="stVerticalBlock"] { width:100%; gap:0 !important; justify-content:center; }
+.st-key-navlinks [data-testid="stElementContainer"], .st-key-navlinks button { align-self:center !important; }
 .st-key-topbar [data-testid="stMarkdownContainer"] p,
 .st-key-topbar [data-testid="stMarkdownContainer"] div { margin-bottom:0; }
 .st-key-topbar hr { display:none; }
-.st-key-topbar [data-testid="stHorizontalBlock"] { align-items:center; }
 .st-key-navlinks { gap:.4rem !important; align-items:center; }
 [class*="st-key-nav_"] button { background:transparent !important; border:none !important;
   border-radius:10px !important; box-shadow:none !important; color:#3b3f55 !important;
@@ -263,8 +267,7 @@ def go_to(name):
 with st.container(key="topbar"):
     c1, c2, c3 = st.columns([1.3, 2.2, 1.3], vertical_alignment="center")
     with c1:
-        st.markdown('<div class="brand"><div class="logo">PL</div>PyLearn</div>',
-                    unsafe_allow_html=True)
+        st.html('<div class="brand"><div class="logo">PL</div>PyLearn</div>')
     with c2:
         with st.container(key="navlinks", horizontal=True, horizontal_alignment="center",
                           vertical_alignment="center"):
@@ -272,8 +275,7 @@ with st.container(key="topbar"):
                 st.button(name, key=f"nav_{i}", type="tertiary", on_click=go_to,
                           args=(name,), width="content")
     with c3:
-        st.markdown('<div class="pill-wrap"><span class="tutor-pill">✨ AI Tutor · Python loops</span></div>',
-                    unsafe_allow_html=True)
+        st.html('<div class="pill-wrap"><span class="tutor-pill">✨ AI Tutor · Python loops</span></div>')
 
 page = ss["page"]
 active = NAV_PAGES.index(page)

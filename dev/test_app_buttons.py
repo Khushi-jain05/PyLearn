@@ -18,7 +18,8 @@ def check(name, condition):
 
 
 def text_of(at):
-    return " ".join(m.value for m in at.markdown) + " " + " ".join(c.value for c in at.caption)
+    return (" ".join(m.value for m in at.markdown) + " " + " ".join(c.value for c in at.caption)
+            + " " + " ".join(h.proto.body for h in at.get("html")))
 
 
 def fresh():
