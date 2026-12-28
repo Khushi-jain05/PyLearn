@@ -202,6 +202,18 @@ def main():
         lines.append("")
 
     report = "\n".join(lines)
+    # Keep any "Why it failed" explanations already written in the old report,
+    # and the intro section above "**Overall accuracy".
+    if report_file.exists():
+        old_report = report_file.read_text()
+        import re as _re
+        written = dict(_re.findall(r"### (\S+) \(.*?\n(?:.*\n)*?- Why it failed: (?!_TODO)(.+)", old_report))
+        for case_id, text in written.items():
+            report = _re.sub(rf"(### {_re.escape(case_id)} \((?:.*\n)*?- Why it failed: )_TODO \(write this yourself\)_",
+                             lambda m: m.group(1) + text, report, count=1)
+        intro_end = old_report.find("**Overall accuracy")
+        if intro_end > 0 and old_report.startswith("# Evaluation results ("):
+            report = old_report[:intro_end] + report[report.find("**Overall accuracy"):]
     report_file.write_text(report)
     print(report)
     print(f"\nSaved to {report_file}")
