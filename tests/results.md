@@ -1,6 +1,6 @@
 # Evaluation results (baseline, agent unchanged)
 
-Test set: 42 cases. U01–U06 written and labelled by me; T01–T36 drafted with an AI tool from my prompt and reviewed by me before running the agent (9 relabelled to `unsure`, reasons in tests/test_cases.txt). Because most cases were AI-drafted, this is not a fully independent human-labelled evaluation.
+Test set: 42 cases. U01–U06 written and labelled by me; T01–T36 drafted with an AI tool from a prompt and reviewed by me before running the agent (9 relabelled to `unsure`, reasons in tests/test_cases.txt). Because most cases were AI-drafted, this is not a fully independent human-labelled evaluation.
 
 ## Summary of failures
 | Type | Cases | What it shows |

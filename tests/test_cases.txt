@@ -2,7 +2,7 @@
 #
 # U01-U06: written and labelled by me. U03, U04, U06: label corrected to match
 #          the note I wrote when creating the case.
-# T01-T36: drafted with an AI tool from a prompt I wrote, asking for realistic,
+# T01-T36: drafted with an AI tool from a prompt asking for realistic,
 #          messy student answers (combined mistakes, slips, partial mistakes,
 #          mistakes outside the list). I reviewed every case BEFORE running the
 #          agent on them; 9 labels were changed to 'unsure' where the answer did

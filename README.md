@@ -71,7 +71,7 @@ python evaluate.py tests/ai_drafted_cases.txt   # the consistency check
 **Baseline result: 31/42 (74%)** · easy 73%, medium 77%, hard 71% · 2 confident-but-wrong answers.
 Most failures are honest ones: answers that two misconceptions explain equally well (the agent refuses to pick), partial mistakes a student applies only once, and a misconception not yet modelled for strings and lists. Full results and failure analysis: [tests/results.md](tests/results.md).
 
-The test set has 6 cases written by me and 36 drafted with an AI tool from my prompt, each reviewed by me before the agent was run. A separate set of 30 AI-drafted cases that apply one misconception cleanly ([tests/ai_drafted_cases.txt](tests/ai_drafted_cases.txt)) scores 30/30; it only checks that the rules work as designed.
+The test set has 6 cases written by me and 36 drafted with an AI tool from a prompt, each reviewed by me before the agent was run. A separate set of 30 AI-drafted cases that apply one misconception cleanly ([tests/ai_drafted_cases.txt](tests/ai_drafted_cases.txt)) scores 30/30; it only checks that the rules work as designed.
 
 Developer checks:
 
