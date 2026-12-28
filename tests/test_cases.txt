@@ -1,29 +1,478 @@
-# HELD-OUT TEST CASES: written and labelled by me, never used to build the agent.
+# HELD-OUT TEST CASES (main evaluation)
 #
-# HOW TO WRITE A CASE (lines starting with # up here are ignored)
+# U01-U06: written and labelled by me. U03, U04, U06: label corrected to match
+#          the note I wrote when creating the case.
+# T01-T36: drafted with an AI tool from a prompt I wrote, asking for realistic,
+#          messy student answers (combined mistakes, slips, partial mistakes,
+#          mistakes outside the list). I reviewed every case BEFORE running the
+#          agent on them; 9 labels were changed to 'unsure' where the answer did
+#          not really come from the proposed misconception (reason in each note).
 #
-#   ### T01 | easy | E1
-#   code:
-#   for i in range(3):
-#       print(i)
-#   answer:
-#   0
-#   1
-#   2
-#   3
-#   note: why I think a student would write this
-#
-# Header = ### <id> | <easy/medium/hard> | <true label>
-# True label = E1 E2 E3 E4 M1 M2 M3 M4 H1 H2 H3 H4, or unsure
-# "answer:" = what the STUDENT wrote (wrong), not the real output.
-# "note:" is optional and goes on one line.
-#
-# RULES I FOLLOW
-#  1. Decide the label BEFORE running the agent. Never change a label
-#     because of what the agent said.
-#  2. Don't copy the examples in misconceptions.md or the app's sample programs
-#     (evaluate.py warns if I do).
-#  3. Check the real output in normal Python, so the student's answer
-#     really is wrong.
-#
-# Cases start below this line.
+# Format: ### <id> | <easy/medium/hard> | <label>, then code:, answer:, note:
+# Add more cases with:  python add_case.py
+
+### U01 | easy | E1
+code:
+for i in range(2,6):
+  print(i*2)
+answer:
+ 11 44 66
+
+### U02 | easy | E2
+code:
+for i in range(1, 5):
+    print(i)
+answer:
+0
+1
+2
+3
+4
+note: The student may be ignoring the starting value provided in range()
+
+### U03 | hard | H2
+code:
+for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)
+
+print("Done")
+answer:
+1
+2
+4
+5
+Done
+note: The student may be confusing break with continue, thinking it skips only the current iteration instead of stopping the loop completely. [Label corrected from H1 to H2 to match this note, which I wrote when creating the case.]
+
+### U04 | medium | M3
+code:
+for i in range(1, 4):
+    for j in range(1, 3):
+        print(i, j)
+answer:
+1 1
+1 2
+note: The student may believe the inner loop executes only for the first outer-loop iteration. [Label corrected from M1 to M3 to match this note, which I wrote when creating the case.]
+
+### U05 | hard | H2
+code:
+for i in range(1, 4):
+    for j in range(1, 4):
+        if j == 2:
+            break
+        print(i, j)
+    print("Next")
+answer:
+1 1
+1 3
+Next
+2 1
+2 3
+Next
+3 1
+3 3
+Next
+note: The student may think break skips only the current value of j, rather than terminating the inner loop.
+
+### U06 | easy | E4
+code:
+for i in range(5, 0, -2):
+    print(i)
+answer:
+5
+4
+3
+2
+1
+note: The student may be ignoring the step value and assuming the loop decreases by one each time. [Label corrected from E3 to E4 to match this note, which I wrote when creating the case.]
+
+### T01 | easy | E1
+code:
+total = 0
+for k in range(2, 5):
+    total += k
+print(total, k)
+answer:
+14 4
+note: [CLEAN] The student includes the stop value 5 in the range, adding 2+3+4+5 instead of stopping before 5.
+
+### T02 | easy | E2
+code:
+for n in range(3, 7):
+    print(n * 2, end=" ")
+answer:
+0 2 4 6 8 10 12
+note: [CLEAN] The student ignores the specified starting value and assumes the range begins at zero.
+
+### T03 | easy | E3
+code:
+for p in range(4):
+    print(p + 10)
+answer:
+11
+12
+13
+14
+note: [CLEAN] The student assumes range(4) begins at 1 rather than 0.
+
+### T04 | easy | E4
+code:
+for value in range(2, 11, 3):
+    print(value, end=",")
+answer:
+2,3,4,5,6,7,8,9,10,
+note: [CLEAN] The student ignores the step argument and assumes every consecutive integer is visited.
+
+### T05 | easy | E5
+code:
+for x in range(7):
+    print(x, end=" ")
+answer:
+0 1 2 3 4 5
+note: [CLEAN] The student believes range stops one number earlier than its actual exclusive endpoint.
+
+### T06 | easy | E6
+code:
+points = 5
+for item in range(4, 8):
+    points += item
+print(points)
+answer:
+9
+note: [DISGUISED] The student believes the loop body executes only once and adds only the first loop value to the initial total.
+
+### T07 | easy | E7
+code:
+word = "dog"
+for letter in word:
+    print(letter.upper(), end="-")
+answer:
+DOG-
+note: [DISGUISED] The student treats iteration over a string as passing the complete string to the loop body rather than visiting individual characters.
+
+### T08 | easy | E1
+code:
+for a in range(1, 4):
+    for b in range(2, 4):
+        print(a, b)
+answer:
+1 2
+1 3
+1 4
+2 2
+2 3
+2 4
+3 2
+3 3
+3 4
+4 2
+4 3
+4 4
+note: [COMBO] The student includes the endpoint in both ranges and therefore demonstrates E1, alongside an incorrect expectation about the nested iteration boundaries.
+
+### T09 | easy | unsure
+code:
+for x in range(3, 9, 2):
+    print(x, end=" ")
+answer:
+0 1 2 3 4 5 6 7 8
+note: [COMBO] The student ignores both the starting value and the step argument, making E2 the primary identifiable misunderstanding. [Reviewed: relabelled E2 -> unsure because E2 and E4 explain it equally well.]
+
+### T10 | easy | unsure
+code:
+for j in range(3):
+    print(j + 1, end=" ")
+answer:
+1 2 4
+note: [SLIP] The answer suggests that the student starts range at 1, but the final 4 is an additional arithmetic or copying mistake. [Reviewed: relabelled E3 -> unsure because 1 2 4 does not follow from E3; looks like a copying slip only.]
+
+### T11 | easy | E1
+code:
+for x in range(1, 3):
+    for y in range(2):
+        print(x, y, end=" | ")
+answer:
+1 0 | 1 1 | 2 0 | 2 1 | 3 0 | 3 1 |
+note: [PARTIAL] The student includes the endpoint for the outer range but correctly handles the inner range, suggesting inconsistent application of E1.
+
+### T12 | easy | unsure
+code:
+for n in range(2, 5):
+    print(n, end=" ")
+print("done")
+answer:
+2 3 5 done
+note: [UNSURE] The answer contains an isolated incorrect value without enough evidence to distinguish a range misconception from a copying or arithmetic error.
+
+### T13 | medium | M1
+code:
+score = 10
+for bonus in [3, 5, 2]:
+    score += bonus
+print(score)
+answer:
+13
+note: [CLEAN] The student interprets every += operation as increasing the variable by exactly one, regardless of the right-hand operand.
+
+### T14 | medium | M2
+code:
+result = 0
+for text in ["A", "B", "C"]:
+    result = text
+print(result)
+answer:
+ABC
+note: [CLEAN] The student believes assigning a new value inside a loop accumulates or concatenates it with the previous value instead of replacing it.
+
+### T15 | medium | M3
+code:
+for row in range(2):
+    for col in range(3):
+        print(row, col)
+answer:
+0 0
+0 1
+0 2
+note: [CLEAN] The student believes the inner loop executes only during the first outer-loop iteration.
+
+### T16 | medium | M4
+code:
+total = 0
+for price in [4, 7, 3]:
+    total += price
+print(price, total)
+answer:
+14 14
+note: [CLEAN] The student confuses the final loop variable with the accumulated total and assumes both represent the sum.
+
+### T17 | medium | unsure
+code:
+count = 0
+for x in [2, 4, 6]:
+    count += 1
+print(count)
+print(x)
+answer:
+1
+2
+1
+4
+1
+6
+note: [DISGUISED] The student treats the unindented print(count) as though it were inside the loop and expects it to execute on every iteration. [Reviewed: relabelled M5 -> unsure because count stays 1, which M5 alone does not produce; cause unclear.]
+
+### T18 | medium | M6
+code:
+for number in [8, 3, 6]:
+    print(number * 2)
+answer:
+12
+note: [DISGUISED] The student assumes a print statement inside a loop displays only the final iteration's value.
+
+### T19 | medium | M2
+code:
+items = []
+for letter in ["x", "y", "z"]:
+    items = [letter]
+print(items)
+answer:
+['x', 'y', 'z']
+note: [COMBO] The student believes repeated assignment to a list accumulates elements rather than replacing the previous list, with M2 as the main misunderstanding.
+
+### T20 | medium | unsure
+code:
+balance = 10
+for amount in [2, 3, 4]:
+    balance = 10
+    balance += amount
+print(balance)
+answer:
+19
+note: [COMBO] The student overlooks the reset inside the loop and accumulates every amount, demonstrating M7 together with an accumulation expectation. [Reviewed: relabelled M7 -> unsure because student ignores an explicit reset; that misconception is not in the list.]
+
+### T21 | medium | unsure
+code:
+total = 5
+for x in [4, 6, 2]:
+    total += x
+print(total)
+answer:
+14
+note: [SLIP] The answer is consistent with treating each += as an increment of one, but the final value contains an additional arithmetic or copying error. [Reviewed: relabelled M1 -> unsure because 14 does not follow from M1 (M1 gives 8); cause unclear.]
+
+### T22 | medium | unsure
+code:
+for a in range(3):
+    for b in range(2):
+        print(a, b, end=";")
+answer:
+0 0; 0 1; 1 0; 1 1;
+note: [PARTIAL] The student correctly executes the inner loop twice during the first outer turn but incorrectly assumes it does not repeat on the final outer turn. [Reviewed: relabelled M3 -> unsure because E5 and M3 both explain it.]
+
+### T23 | medium | unsure
+code:
+a = 9
+b = 4
+print(a // b)
+print(a % b)
+answer:
+2.25
+1
+note: [UNSURE] The student appears to confuse floor division with ordinary division and also misunderstands how multiple print statements produce separate output lines.
+
+### T24 | medium | unsure
+code:
+numbers = [2, 5]
+numbers.append(8)
+print(numbers.append(10))
+answer:
+[2, 5, 8, 10]
+note: [UNSURE] The student assumes append returns the updated list instead of understanding that it modifies the existing list and returns None.
+
+### T25 | hard | H1
+code:
+x = 8
+while x < 5:
+    print(x)
+    x += 1
+print("end")
+answer:
+8
+end
+note: [CLEAN] The student believes a while loop executes its body once even when its initial condition is false.
+
+### T26 | hard | H2
+code:
+n = 1
+while n < 5:
+    n += 1
+    if n == 3:
+        break
+    print(n, end=" ")
+answer:
+2 4 5
+note: [CLEAN] The student treats break as skipping only the current iteration and expects the while loop to continue afterward.
+
+### T27 | hard | H3
+code:
+x = 0
+while x < 4:
+    x += 1
+    if x == 2:
+        continue
+    print(x, end=" ")
+print("done")
+answer:
+1
+done
+note: [CLEAN] The student treats continue as terminating the entire loop instead of skipping the remaining statements in the current iteration.
+
+### T28 | hard | unsure
+code:
+nums = [2, 4, 6, 8]
+for value in nums:
+    if value == 4:
+        nums.remove(value)
+print(nums)
+answer:
+[2, 4, 6, 8]
+note: [CLEAN] The student assumes removing an element does not affect the list being iterated over and predicts that the original list remains unchanged. [Reviewed: relabelled H4 -> unsure because 'remove does not change the list' is not a listed misconception.]
+
+### T29 | hard | unsure
+code:
+x = 2
+while x < 5:
+    print(x, end=" ")
+    x += 2
+print("end")
+answer:
+2
+end
+note: [CLEAN] The student assumes the while condition is checked continuously during a turn and that becoming false after incrementing immediately cancels the remaining iteration behaviour, rather than waiting for the next condition check. [Reviewed: relabelled H5 -> unsure because H5 does not change this program's output; cause unclear.]
+
+### T30 | hard | H6
+code:
+n = 3
+while n > 1:
+    print(n, end=" ")
+    n -= 1
+print("stop")
+answer:
+3 2 1 stop
+note: [DISGUISED] The student treats the strict greater-than comparison as greater-than-or-equal and therefore expects the loop to execute when n equals 1.
+
+### T31 | hard | H7
+code:
+for outer in range(3):
+    for inner in range(3):
+        if inner == 1:
+            break
+        print(outer, inner)
+print("finished")
+answer:
+0 0
+finished
+note: [DISGUISED] The student believes break inside the inner loop terminates the outer loop as well.
+
+### T32 | hard | H2
+code:
+values = [3, 6, 9]
+for v in values:
+    if v == 6:
+        break
+    print(v, end=" ")
+print("end")
+answer:
+3 9 end
+note: [COMBO] The student treats break as continue and also expects the loop to resume with later elements, making H2 the main misunderstanding.
+
+### T33 | hard | unsure
+code:
+i = 0
+while i < 4:
+    i += 1
+    if i == 2:
+        continue
+    print(i, end=" ")
+print("done")
+answer:
+1 2 done
+note: [COMBO] The student expects continue to terminate the loop and also treats the skipped iteration as though its print statement should execute, with H3 as the main misunderstanding. [Reviewed: relabelled H3 -> unsure because printing 2 is not explained by H3; cause unclear.]
+
+### T34 | hard | H1
+code:
+x = 10
+while x < 4:
+    print(x)
+    x += 2
+print("finished")
+answer:
+10
+finished
+note: [SLIP] The student demonstrates H1 by expecting one body execution despite the false initial condition, but the answer also contains an unnecessary arithmetic or copying error.
+
+### T35 | hard | H6
+code:
+x = 1
+while x < 4:
+    print(x, end=" ")
+    x += 1
+print("done")
+answer:
+1 2 3 4 done
+note: [PARTIAL] The student treats the comparison as inclusive in this example, although the evidence is limited to one condition and could reflect an inconsistent boundary misunderstanding.
+
+### T36 | hard | unsure
+code:
+x = 2
+while x < 5:
+    x += 1
+    print(x)
+print("done")
+answer:
+2
+4
+done
+note: [UNSURE] The answer skips values without a consistent explanation from the listed while-loop misconceptions, so the cause cannot be confidently identified.
