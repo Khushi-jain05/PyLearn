@@ -5,6 +5,7 @@ import re
 from datetime import datetime
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from agent.agent import analyze_answer
 from agent.feedback import MISCONCEPTIONS, SHORT_NAMES
@@ -488,6 +489,29 @@ with right, st.container(key="right"):
                     st.markdown('<span class="tag tag-ok">AI tutor</span>', unsafe_allow_html=True)
                     st.markdown(m["text"])
                     st.caption(f"{m['time']} · explains facts checked by running your code")
+
+    # Keep the chat scrolled to the newest message. The message count is part
+    # of the script, so it runs again every time a new message appears.
+    components.html(f"""<script>
+    // messages: {len(messages)}
+    const doc = window.parent.document;
+    function scrollChat() {{
+      const box = doc.querySelector('.st-key-chatbox');
+      if (!box) return;
+      let el = box;
+      for (let i = 0; i < 4 && el; i++, el = el.parentElement) {{
+        if (el.scrollHeight > el.clientHeight + 2) el.scrollTop = el.scrollHeight;
+      }}
+      box.querySelectorAll('*').forEach(child => {{
+        if (child.scrollHeight > child.clientHeight + 2 &&
+            getComputedStyle(child).overflowY.match(/auto|scroll/)) {{
+          child.scrollTop = child.scrollHeight;
+        }}
+      }});
+    }}
+    scrollChat();
+    [100, 300, 800].forEach(ms => setTimeout(scrollChat, ms));
+    </script>""", height=0)
 
     last = ss["last"].get(pid)
     can_teach = bool(last) and last["result"]["output_check"]["status"] == "incorrect"
