@@ -53,10 +53,12 @@ header[data-testid="stHeader"], footer, #MainMenu { display: none !important; }
 .st-key-topbar [data-testid="stMarkdownContainer"] p,
 .st-key-topbar [data-testid="stMarkdownContainer"] div { margin-bottom:0; }
 .st-key-topbar hr { display:none; }
+.st-key-topbar [data-testid="stHorizontalBlock"] { align-items:center; }
+.st-key-navlinks { gap:.4rem !important; align-items:center; }
 [class*="st-key-nav_"] button { background:transparent !important; border:none !important;
-  border-bottom:2px solid transparent !important; border-radius:0 !important; box-shadow:none !important;
-  color:#3b3f55 !important; font-size:1.02rem !important; padding:.35rem .2rem !important; min-height:0 !important; }
-[class*="st-key-nav_"] button:hover { color:#5b4cf0 !important; }
+  border-radius:10px !important; box-shadow:none !important; color:#3b3f55 !important;
+  font-size:1rem !important; font-weight:500 !important; padding:.5rem 1.1rem !important; min-height:0 !important; }
+[class*="st-key-nav_"] button:hover { color:#5b4cf0 !important; background:#f3f2ff !important; }
 
 /* problem strip */
 .st-key-level [data-baseweb="select"] > div { background:#5b4cf0; color:#fff; border-radius:12px; border:none; font-weight:600; }
@@ -260,10 +262,11 @@ with st.container(key="topbar"):
         st.markdown('<div class="brand"><div class="logo">PL</div>PyLearn</div>',
                     unsafe_allow_html=True)
     with c2:
-        nav_cols = st.columns([1, 1.3, 1.3, 0.6], vertical_alignment="center")
-        for i, name in enumerate(NAV_PAGES):
-            nav_cols[i].button(name, key=f"nav_{i}", type="tertiary", on_click=go_to,
-                               args=(name,), width="stretch")
+        with st.container(key="navlinks", horizontal=True, horizontal_alignment="center",
+                          vertical_alignment="center"):
+            for i, name in enumerate(NAV_PAGES):
+                st.button(name, key=f"nav_{i}", type="tertiary", on_click=go_to,
+                          args=(name,), width="content")
     with c3:
         st.markdown('<div class="pill-wrap"><span class="tutor-pill">✨ AI Tutor · Python loops</span></div>',
                     unsafe_allow_html=True)
@@ -271,7 +274,7 @@ with st.container(key="topbar"):
 page = ss["page"]
 active = NAV_PAGES.index(page)
 st.markdown(f"""<style>.st-key-nav_{active} button {{ color:#5b4cf0 !important;
-  border-bottom:2px solid #5b4cf0 !important; font-weight:600 !important; }}</style>""",
+  background:#eeecff !important; font-weight:600 !important; }}</style>""",
             unsafe_allow_html=True)
 
 st.write("")
