@@ -1,0 +1,354 @@
+# CONSISTENCY CHECK (not the main evaluation)
+# 30 cases drafted by an AI tool that saw the misconception catalogue. Each case
+# applies one listed misconception cleanly, so it checks that the rules work as
+# designed. It does NOT measure performance on real, messy student answers.
+# Run: python evaluate.py tests/ai_drafted_cases.txt
+#
+# HELD-OUT CHALLENGE SUITE — 30 cases (10 easy, 10 medium, 10 hard)
+# Format is compatible with this project's evaluate.py and add_case.py.
+# IMPORTANT: labels in this AI-prepared draft are PROPOSED labels, not independent
+# human ground truth. Review every label yourself before treating the score as
+# the assignment's independently-labelled evaluation. Do not change labels after
+# seeing the agent's predictions. For unsure cases, the intended target is that
+# the agent abstains because the answer is ambiguous or outside the catalogue.
+# Each student answer below is intentionally wrong. The evaluator checks that.
+
+### T01 | easy | E1
+code:
+for i in range(2, 5):
+    print(i)
+answer:
+2
+3
+4
+5
+note: The student includes the exclusive stop value even though the loop starts above zero.
+
+### T02 | easy | E2
+code:
+for i in range(3, 7):
+    print(i * 2)
+answer:
+0
+2
+4
+6
+8
+10
+12
+note: The student appears to ignore the explicit starting value and begins at zero.
+
+### T03 | easy | E3
+code:
+for i in range(5):
+    print(i * 3)
+answer:
+3
+6
+9
+12
+15
+note: The student shifts the default sequence to start at one.
+
+### T04 | easy | E4
+code:
+for i in range(2, 11, 3):
+    print(i)
+answer:
+2
+3
+4
+5
+6
+7
+8
+9
+10
+note: The student uses a step of one rather than the supplied step of three.
+
+### T05 | easy | E5
+code:
+for i in range(2, 8):
+    print(i * 2)
+answer:
+4
+6
+8
+10
+12
+note: The student stops one value earlier than Python does.
+
+### T06 | easy | E6
+code:
+for i in range(3, 7):
+    print(i + 10)
+answer:
+13
+note: The student predicts only the first execution of the loop body.
+
+### T07 | easy | E7
+code:
+for ch in "loop":
+    print(ch)
+answer:
+loop
+note: The student treats the string as one item instead of iterating character by character.
+
+### T08 | easy | E1
+code:
+for n in range(4, 7):
+    print(n - 1)
+answer:
+3
+4
+5
+6
+note: The student includes the stop value after applying the expression in the loop body.
+
+### T09 | easy | E4
+code:
+for n in range(1, 9, 2):
+    print(n * 10)
+answer:
+10
+20
+30
+40
+50
+60
+70
+80
+note: The student ignores the step of two; the expression makes the resulting values less obvious.
+
+### T10 | easy | E2
+code:
+for k in range(4, 8):
+    print(k * k)
+answer:
+0
+1
+4
+9
+16
+25
+36
+49
+note: The student starts the loop at zero despite the explicit start value.
+
+### T11 | medium | M1
+code:
+count = 2
+for n in [2, 5, 8]:
+    count += n
+print(count)
+answer:
+5
+note: The student treats each += operation as an increment of one, regardless of n.
+
+### T12 | medium | M2
+code:
+score = 10
+for n in [2, 4, 6]:
+    score = n
+print(score)
+answer:
+22
+note: The student treats assignment as accumulation and adds each new value to the previous score.
+
+### T13 | medium | M3
+code:
+for row in range(2, 5):
+    for col in range(3):
+        print(row, col)
+answer:
+2 0
+2 1
+2 2
+note: The student believes the inner loop runs only during the first outer-loop turn.
+
+### T14 | medium | M4
+code:
+total = 0
+for value in range(2, 6):
+    total += value
+print(value)
+answer:
+14
+note: The student reports the accumulated total instead of the final loop variable.
+
+### T15 | medium | M5
+code:
+subtotal = 0
+for price in [3, 5, 7]:
+    subtotal += price
+print(subtotal)
+answer:
+3
+8
+15
+note: The student thinks the unindented print after the loop repeats on every iteration.
+
+### T16 | medium | M6
+code:
+for value in [4, 7, 9]:
+    print(value * 3)
+answer:
+27
+note: The student thinks print inside the loop displays only the final iteration.
+
+### T17 | medium | M7
+code:
+balance = 5
+for change in [2, 4, 7]:
+    balance += change
+print(balance)
+answer:
+12
+note: The student resets the accumulator to its original value on each turn, so only the last change remains.
+
+### T18 | medium | M8
+code:
+for x in range(2, 5):
+    for y in range(6, 9):
+        print(x, y)
+answer:
+2 6
+3 7
+4 8
+note: The student assumes the outer and inner loop variables advance together rather than completing the inner loop each time.
+
+### T19 | medium | M1
+code:
+points = 4
+for p in [3, 6, 9, 12]:
+    points += p
+print(points)
+answer:
+8
+note: The student counts four increments of one instead of adding the values of p.
+
+### T20 | medium | unsure
+code:
+for a in range(1, 4):
+    for b in range(5, 7):
+        print(a + b)
+answer:
+6
+7
+note: This answer is ambiguous: more than one implemented misconception can reproduce it; the agent should abstain.
+
+### T21 | hard | H1
+code:
+step = 9
+while step < 4:
+    print(step)
+    step += 2
+print("finished")
+answer:
+9
+finished
+note: The student thinks a while loop executes its body once before checking a false starting condition.
+
+### T22 | hard | H2
+code:
+for n in range(2, 8):
+    if n == 5:
+        break
+    print(n * 2)
+answer:
+4
+6
+8
+12
+14
+note: The student treats break as continue and resumes after the matching value.
+
+### T23 | hard | H3
+code:
+for n in range(2, 7):
+    if n == 4:
+        continue
+    print(n)
+answer:
+2
+3
+note: The student treats continue as if it ends the loop at the matching value.
+
+### T24 | hard | H4
+code:
+items = [1, 3, 3, 3, 5]
+for item in items:
+    if item == 3:
+        items.remove(item)
+print(items)
+answer:
+[1, 5]
+note: The student assumes iteration is unaffected by removal and expects every matching item to be removed.
+
+### T25 | hard | unsure
+code:
+x = 1
+while x < 5:
+    x += 2
+    print(x)
+answer:
+3
+note: This output can be explained by more than one implemented misconception; the agent should not choose one confidently.
+
+### T26 | hard | H6
+code:
+n = 1
+while n < 7:
+    print(n)
+    n += 3
+answer:
+1
+4
+7
+note: The student treats the strict less-than condition as less-than-or-equal at the boundary.
+
+### T27 | hard | H7
+code:
+for outer in range(2, 5):
+    for inner in range(1, 4):
+        if inner == 2:
+            break
+        print(outer, inner)
+    print("round")
+answer:
+2 1
+note: The student believes break inside the inner loop exits the outer loop too.
+
+### T28 | hard | H2
+code:
+for x in range(1, 7):
+    if x % 3 == 0:
+        break
+    print(x + 10)
+answer:
+11
+12
+14
+15
+note: The student skips only the values divisible by three rather than stopping the loop.
+
+### T29 | hard | unsure
+code:
+for x in range(1, 7):
+    if x % 2 == 0:
+        continue
+    print(x * 2)
+answer:
+2
+note: This answer can match multiple implemented misconceptions, so the correct evaluation target is abstention.
+
+### T30 | hard | unsure
+code:
+total = 0
+for n in [2, 5, 8]:
+    total += n
+print(total)
+answer:
+16
+note: A small arithmetic slip is not evidence of a known loop misconception; the agent should say it is unsure.
+
