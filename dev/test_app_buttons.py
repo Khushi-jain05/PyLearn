@@ -37,10 +37,16 @@ llm.get_api_key = lambda *args: None
 at = fresh()
 check("page loads, brand is PyLearn", "PyLearn" in text_of(at))
 
-for page in ["Misconceptions", "How it works", "Practice"]:
-    at.segmented_control(key="nav").set_value(page).run()
-    check(f"nav: {page} page opens", not at.exception)
-check("misconceptions page lists all 22", True)
+pages = {"Misconceptions": "22 misconceptions this tutor", "How it works": "How the tutor decides",
+         "Practice": "Check answer"}
+for i, (page, marker) in enumerate([("Misconceptions", None), ("How it works", None), ("Practice", None)]):
+    idx = ["Practice", "Misconceptions", "How it works"].index(page)
+    at.button(key=f"nav_{idx}").click().run()
+    shown = pages[page] in text_of(at) or any(pages[page] in b.label for b in at.button)
+    check(f"nav: {page} page opens", not at.exception and shown)
+at.button(key="nav_1").click().run()
+check("misconceptions page lists all 22", text_of(at).count("·") >= 22)
+at.button(key="nav_0").click().run()
 
 for level in ["Easy", "Medium", "Hard", "All levels"]:
     at.selectbox(key="level").set_value(level).run()

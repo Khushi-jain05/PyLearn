@@ -47,12 +47,16 @@ header[data-testid="stHeader"], footer, #MainMenu { display: none !important; }
 .brand { display:flex; align-items:center; gap:.6rem; font-weight:700; font-size:1.35rem; color:#1f2333; }
 .logo { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; color:#fff;
   font-weight:800; font-size:1.05rem; background: linear-gradient(135deg,#7c3aed,#4f46e5 60%,#2563eb); }
+.pill-wrap { display:flex; justify-content:flex-end; }
 .tutor-pill { display:inline-flex; gap:.45rem; align-items:center; background:#5b4cf0; color:#fff;
-  padding:.55rem 1.1rem; border-radius:12px; font-weight:600; float:right; }
-.st-key-nav [data-testid="stButtonGroup"] button { border:none !important; background:transparent !important;
-  color:#3b3f55 !important; font-size:1.02rem; box-shadow:none !important; }
-.st-key-nav [data-testid="stButtonGroup"] button[kind$="Active"] { color:#5b4cf0 !important;
-  border-bottom:2px solid #5b4cf0 !important; border-radius:0 !important; }
+  padding:.55rem 1.1rem; border-radius:12px; font-weight:600; white-space:nowrap; }
+.st-key-topbar [data-testid="stMarkdownContainer"] p,
+.st-key-topbar [data-testid="stMarkdownContainer"] div { margin-bottom:0; }
+.st-key-topbar hr { display:none; }
+[class*="st-key-nav_"] button { background:transparent !important; border:none !important;
+  border-bottom:2px solid transparent !important; border-radius:0 !important; box-shadow:none !important;
+  color:#3b3f55 !important; font-size:1.02rem !important; padding:.35rem .2rem !important; min-height:0 !important; }
+[class*="st-key-nav_"] button:hover { color:#5b4cf0 !important; }
 
 /* problem strip */
 .st-key-level [data-baseweb="select"] > div { background:#5b4cf0; color:#fff; border-radius:12px; border:none; font-weight:600; }
@@ -242,18 +246,33 @@ def keep_selection():
 
 
 # ------------------------------------------------------------------ top bar
+NAV_PAGES = ["Practice", "Misconceptions", "How it works"]
+ss.setdefault("page", "Practice")
+
+
+def go_to(name):
+    ss["page"] = name
+
+
 with st.container(key="topbar"):
     c1, c2, c3 = st.columns([1.3, 2.2, 1.3], vertical_alignment="center")
     with c1:
         st.markdown('<div class="brand"><div class="logo">PL</div>PyLearn</div>',
                     unsafe_allow_html=True)
     with c2:
-        page = st.segmented_control("Page", ["Practice", "Misconceptions", "How it works"],
-                                    default="Practice", key="nav",
-                                    label_visibility="collapsed") or "Practice"
+        nav_cols = st.columns([1, 1.3, 1.3, 0.6], vertical_alignment="center")
+        for i, name in enumerate(NAV_PAGES):
+            nav_cols[i].button(name, key=f"nav_{i}", type="tertiary", on_click=go_to,
+                               args=(name,), width="stretch")
     with c3:
-        st.markdown('<span class="tutor-pill">✨ AI Tutor · Python loops</span>',
+        st.markdown('<div class="pill-wrap"><span class="tutor-pill">✨ AI Tutor · Python loops</span></div>',
                     unsafe_allow_html=True)
+
+page = ss["page"]
+active = NAV_PAGES.index(page)
+st.markdown(f"""<style>.st-key-nav_{active} button {{ color:#5b4cf0 !important;
+  border-bottom:2px solid #5b4cf0 !important; font-weight:600 !important; }}</style>""",
+            unsafe_allow_html=True)
 
 st.write("")
 
