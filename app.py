@@ -188,6 +188,93 @@ def check_answer(pid):
     chat = ss["chats"].setdefault(pid, [])
     chat.append({"role": "user", "text": prediction, "time": now})
     chat.append({"role": "bot", "result": result, "time": now})
+    if result["output_check"]["status"] == "correct":
+        ss["celebrate"] = pid
+        ss["celebrations"] = ss.get("celebrations", 0) + 1
+
+
+def next_problem_id(pid):
+    """The next problem in the chosen level, wrapping round to the first."""
+    level = ss.get("level", "All levels")
+    ids = [p["id"] for p in PROBLEMS if level == "All levels" or p["level"] == level]
+    if not ids:
+        return None
+    if pid not in ids:
+        return ids[0]
+    return ids[(ids.index(pid) + 1) % len(ids)]
+
+
+def go_next(pid):
+    nxt = next_problem_id(pid)
+    if nxt:
+        ss["problem"] = nxt
+        ss["problem_pills"] = nxt
+
+
+CONFETTI = """<script>
+// burst: %d
+(function () {
+  const doc = window.parent.document;
+  const old = doc.getElementById('pylearn-confetti');
+  if (old) old.remove();
+  const c = doc.createElement('canvas');
+  c.id = 'pylearn-confetti';
+  Object.assign(c.style, {position:'fixed', inset:'0', width:'100vw', height:'100vh',
+                          pointerEvents:'none', zIndex:'999999'});
+  doc.body.appendChild(c);
+  const w = c.width = window.parent.innerWidth, h = c.height = window.parent.innerHeight;
+  const ctx = c.getContext('2d');
+  const colors = ['#5b4cf0','#7c3aed','#22c55e','#f59e0b','#ef4444','#06b6d4','#ec4899'];
+  const bits = [];
+  // two party poppers, bottom-left and bottom-right, firing inwards
+  [[0.05, -1], [0.95, 1]].forEach(([x, side]) => {
+    for (let i = 0; i < 110; i++) {
+      const angle = (-Math.PI / 2) + side * (-0.15 - Math.random() * 0.55);
+      const speed = 11 + Math.random() * 9;
+      bits.push({x: w * x, y: h, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+                 r: 4 + Math.random() * 5, color: colors[(Math.random() * colors.length) | 0],
+                 spin: Math.random() * 6, turn: (Math.random() - 0.5) * 0.3,
+                 shape: Math.random() < 0.5 ? 'rect' : 'circle'});
+    }
+  });
+  const start = performance.now();
+  function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+    const age = (t - start) / 1000;
+    bits.forEach(b => {
+      b.vy += 0.32; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.spin += b.turn;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - age / 3.2);
+      ctx.translate(b.x, b.y); ctx.rotate(b.spin); ctx.fillStyle = b.color;
+      if (b.shape === 'rect') ctx.fillRect(-b.r, -b.r / 2, b.r * 2, b.r);
+      else { ctx.beginPath(); ctx.arc(0, 0, b.r / 1.6, 0, 7); ctx.fill(); }
+      ctx.restore();
+    });
+    if (age < 3.3) requestAnimationFrame(frame); else c.remove();
+  }
+  requestAnimationFrame(frame);
+})();
+</script>"""
+
+
+@st.dialog("🎉 Correct!", width="small")
+def correct_dialog(pid):
+    nxt = next_problem_id(pid) if pid != "custom" else None
+    st.markdown("Great job! Your prediction matches the real output exactly. "
+                "You traced the loop correctly. 🥳")
+    if nxt:
+        nb = BY_ID[nxt]
+        st.markdown(f"**Up next:** {html.escape(nb['title'])} · {nb['level']}")
+        a, b = st.columns(2)
+        stay = a.button("Stay here", key="dlg_stay", width="stretch")
+        move = b.button("Next question →", key="dlg_next", type="primary", width="stretch")
+        # A dialog reruns on its own; st.rerun() refreshes the whole page and closes it.
+        if move:
+            go_next(pid)
+            st.rerun()
+        if stay:
+            st.rerun()
+    elif st.button("Close", key="dlg_close", width="stretch"):
+        st.rerun()
 
 
 def _ai_reply(pid, user_text):
@@ -417,6 +504,9 @@ with mid, st.container(key="mid"):
 <div class="io-box">{html.escape(last['prediction']) or '(blank)'}</div>
 {('<div class="muted" style="margin-top:.5rem">' + html.escape(check['note']) + '</div>') if check.get('note') else ''}
 </div>""", unsafe_allow_html=True)
+                if check["status"] == "correct" and pid != "custom" and next_problem_id(pid):
+                    st.button("Next question →", key="next_btn", type="primary",
+                              on_click=go_next, args=(pid,), width="stretch")
 
     with tab_output:
         if not last or last["result"]["output_check"]["status"] not in ("correct", "incorrect"):
@@ -559,3 +649,11 @@ with right, st.container(key="right"):
                                   width="stretch")
     else:
         st.caption("💡 Add a Groq API key to chat with the AI tutor. The built-in lessons work without it.")
+
+# ------------------------------------------------------------------ celebration
+# Runs once, right after a correct check: confetti from two party poppers
+# and a pop-up that offers the next question.
+celebrate_pid = ss.pop("celebrate", None)
+if celebrate_pid == pid:
+    components.html(CONFETTI % ss.get("celebrations", 0), height=0)
+    correct_dialog(pid)

@@ -8,6 +8,9 @@ from streamlit.testing.v1 import AppTest
 
 from agent import llm
 from agent.samples import PROBLEMS
+from agent.interpreter import run_program
+
+BY_ID_TEST = {p['id']: p for p in PROBLEMS}
 
 results = []
 
@@ -121,6 +124,19 @@ next(b for b in at.button if b.label == "➤").click().run()
 check("chat box sends a message and gets a reply",
       len(calls) == 2 and calls[-1][1][-1]["content"] == "why 14?"
       and text_of(at).count("Fake tutor reply") == 2)
+
+# Correct answer on a set problem: celebration + Next question moves on.
+at = fresh()
+at.pills(key="problem_pills").set_value("p1").run()
+real = run_program(BY_ID_TEST["p1"]["code"])[0]
+at.text_area(key="pred_p1").set_value(real).run()
+btn(at, "▶ Check").click().run()
+check("correct answer shows a Next question button",
+      any(b.label == "Next question →" for b in at.button))
+check("correct answer fires the confetti", "pylearn-confetti" in str(at))
+next_button = [b for b in at.button if b.label == "Next question →"][0]
+next_button.click().run()
+check("Next question moves to the next problem", at.session_state["problem"] == "p2")
 
 failed = [n for n, ok in results if not ok]
 print(f"\n{len(results) - len(failed)}/{len(results)} checks passed")
